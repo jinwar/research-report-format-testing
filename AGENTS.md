@@ -1,8 +1,9 @@
 # Scientific review protocol
 
-- Use synthetic data only in this public demonstration. Keep input parameters and the random seed in version control.
-- Put computational methods in Python modules. Keep the narrative and executable reporting cells in Quarto. Hide code in the GitHub report.
-- Separate observations from interpretation. State assumptions and limitations, include units, and identify what would change the conclusion.
-- Give every figure a caption, descriptive alt text and links to its generating code and numerical output. Preserve image dimensions, axes, color scales and paths between comparable runs.
-- Regenerate the Markdown, figures, interactive example and machine-readable results after changing the analysis. Verify reported values with tests.
-- Open a pull request with a link to the rendered report, a short account of what changed and a question for the reviewer. Leave merging to the repository owner.
+Read and follow the [reusable research instructions](templates/AGENTS.md). This repository adds the following project-specific rules.
+
+- Use synthetic data only in this public demonstration. Preserve the input seed and record.
+- The default report is `reports/115_strain.md`. Run `quarto render reports/115_strain.qmd --to gfm` and `python -m unittest discover -s tests -v`. Neither command should write an HTML file.
+- Only an explicit user request for interactive or HTML output permits the optional render in [REPRODUCE.md](REPRODUCE.md). Preserve existing HTML snapshots during ordinary analysis and review.
+- Keep fixed 60 s Monte Carlo statistics separate from the selected time slice. Preserve PNG paths and scales for visual comparison.
+- For authorized GitHub changes, use a draft pull request with the report link, the comparison and a scientific review question. Leave merging to the repository owner.

@@ -31,7 +31,7 @@ if not (root / "scripts").exists():
 sys.path.insert(0, str(root / "scripts"))
 from run_115 import generate
 from interactive import is_html, figure, explorer
-s = generate()
+s = generate(interactive=is_html())
 n = s['samples']
 print(f"**Using {n} {'sample' if n == 1 else 'samples'} at 60 s, we measured {s['spacing_m']} m between peaks.** "
       f"The true spacing is {s['truth_m']} m. Across {s['trials']} independent noise realizations, "
@@ -79,7 +79,7 @@ else:
           + ("The selected profile coincides with the raw trace." if n == 1 else
              f"The teal profile averages a {s['span_s']:g} s span. Gray shows the original trace.")
           + " [Figure code](../scripts/run_115.py) · [Profiles](../results/profiles.csv) · [Picks](../results/picks.csv)")
-    print("\n**Try it yourself** · [Open the interactive report](115_strain.html) and select **Download raw file**. Open it in a browser and switch from 5 to 11 samples.")
+    print("\n**Compare the 5- and 11-sample rows below.** Does a smoother profile always give a better pick?")
 ```
 
 ## Does averaging help across many trials?

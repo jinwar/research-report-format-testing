@@ -30,7 +30,7 @@ $$
 
 **Figure 2.** The picks fall at -56 m and +60 m. The signed spacing error is -4 m. The teal profile averages a 10 s span. Gray shows the original trace. [Figure code](../scripts/run_115.py) · [Profiles](../results/profiles.csv) · [Picks](../results/picks.csv)
 
-**Try it yourself** · [Open the interactive report](115_strain.html) and select **Download raw file**. Open it in a browser and switch from 5 to 11 samples.
+**Compare the 5- and 11-sample rows below.** Does a smoother profile always give a better pick?
 
 ## Does averaging help across many trials?
 
