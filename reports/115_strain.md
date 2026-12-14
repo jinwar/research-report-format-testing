@@ -2,7 +2,7 @@
 
 **Synthetic cross-well experiment** · [Review index](../README.md) · [Parameters](../config/115.json) · [Quarto source](115_strain.qmd)
 
-**Using 1 sample at 60 s, we measured 114 m between peaks.** The true spacing is 120 m. Across 500 independent noise realizations, the mean absolute error was **7.48 m**.
+**Using 21 samples at 60 s, we measured 116 m between peaks.** The true spacing is 120 m. Across 500 independent noise realizations, the mean absolute error was **3.28 m**.
 
 ## What does the fiber record?
 
@@ -28,7 +28,7 @@ $$
 
 ![Strain along the fiber with picked maxima in orange and known centers marked by dashed lines.](figures/profile.png)
 
-**Figure 2.** The picks fall at -64 m and +50 m. The signed spacing error is -6 m. The selected profile coincides with the raw trace. [Figure code](../scripts/run_115.py) · [Profiles](../results/profiles.csv) · [Picks](../results/picks.csv)
+**Figure 2.** The picks fall at -56 m and +60 m. The signed spacing error is -4 m. The teal profile averages a 10 s span. Gray shows the original trace. [Figure code](../scripts/run_115.py) · [Profiles](../results/profiles.csv) · [Picks](../results/picks.csv)
 
 **Try it yourself** · [Download the interactive figure](window.html?raw=true) and open it locally. Move the slider from 5 to 11 samples. Does a smoother profile always give a better pick?
 
@@ -38,10 +38,10 @@ Each trial adds independent Gaussian noise with a standard deviation of 23 nanos
 
 | Samples | Span (s) | Example spacing (m) | Mean absolute error (m) | 90th percentile (m) |
 | ---: | ---: | ---: | ---: | ---: |
-| **1** | 0 | 114 | 7.48 | 16 |
+| 1 | 0 | 114 | 7.48 | 16 |
 | 5 | 2 | 120 | 4.70 | 10 |
 | 11 | 5 | 130 | 3.68 | 8 |
-| 21 | 10 | 116 | 3.28 | 6 |
+| **21** | 10 | 116 | 3.28 | 6 |
 | 41 | 20 | 118 | 2.83 | 6 |
 
 The bold entry marks the selected window. Span measures the time from the first to the last sample. The last two columns summarize absolute spacing errors over 500 trials.
