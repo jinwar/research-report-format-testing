@@ -1,0 +1,13 @@
+{
+  "seed": 115,
+  "dx_m": 2,
+  "dt_s": 0.5,
+  "peak_spacing_m": 120,
+  "lobe_sigma_m": 15,
+  "peak_nanostrain": 80,
+  "noise_sd_nanostrain": 23,
+  "center_s": 60,
+  "samples": 1,
+  "windows": [1, 5, 11, 21, 41],
+  "trials": 500
+}

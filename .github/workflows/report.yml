@@ -1,0 +1,23 @@
+name: Verify synthetic report
+on:
+  push:
+    branches: [main, review/average-10s]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q -r requirements.txt
+      - name: Rebuild with Quarto and check numerical results
+        run: |
+          quarto render reports/115_strain.qmd
+          python -m unittest discover -s tests -v
+          git diff --exit-code -- results/
