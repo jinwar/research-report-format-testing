@@ -2,7 +2,11 @@
 
 A synthetic experiment for trying out scientific review on GitHub. All signals are simulated. No field measurements or external data are used.
 
-**[Read the report →](reports/115_strain.md)**
+**[Read on GitHub](reports/115_strain.md)** · **[Get the interactive report](reports/115_strain.html)**
+
+For the interactive version, use **Download raw file** in the HTML file toolbar, then open the downloaded file in your browser. It includes the full text, equations, three linked plots and the synthetic data. No server or installation is needed. Source links open on GitHub.
+
+Choose a time in the waterfall, then change the averaging window in Figure 2. At 60 s, compare 5 and 11 samples. Which gives the better spacing estimate for this record? Figure 3 shows the corresponding error across 500 trials.
 
 The report contains the figures, equations, interpretation and uncertainty. To check a result, follow the links below each figure.
 

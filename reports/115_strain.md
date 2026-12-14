@@ -10,11 +10,11 @@ Two stationary strain peaks, 120 m apart, grow and fade over two minutes. The si
 
 ![Time increases downward. Two red lobes are centered near minus and plus 60 m.](figures/record.png)
 
-**Figure 1.** The dashed line marks the time used for picking. Each pixel represents 2 m along the fiber and 0.5 s in time. The colors saturate at ±120 nanostrain. [Signal model](../src/strain.py) · [Figure code](../scripts/run_115.py) · [Inputs](../config/115.json)
+**Figure 1.** The dashed line marks the selected time. Each pixel represents 2 m along the fiber and 0.5 s in time. The initial color limits are ±120 nanostrain. [Signal model](../src/strain.py) · [Figure code](../scripts/run_115.py) · [Inputs](../config/115.json)
 
 ## How do we estimate spacing?
 
-For each position $x$, average $N=2h+1$ observations around $t_0=60$ s.
+For each position $x$, average $N=2h+1$ observations around time $t_0$. The benchmark uses $t_0=60$ s.
 
 $$
 \bar{\epsilon}_N(x) = \frac{1}{N}\sum_{j=-h}^{h}\epsilon(x,t_0+j\Delta t)
@@ -23,18 +23,18 @@ $$
 Pick the largest value on each side of the midpoint. The distance between these picks estimates the spacing.
 
 $$
-\hat{d} = \underset{x>0}{\arg\max}\,\bar{\epsilon}_N(x) - \underset{x<0}{\arg\max}\,\bar{\epsilon}_N(x)
+\hat{d} = \underset{x>0}{\arg\max}\;\bar{\epsilon}_N(x) - \underset{x<0}{\arg\max}\;\bar{\epsilon}_N(x)
 $$
 
 ![Strain along the fiber with picked maxima in orange and known centers marked by dashed lines.](figures/profile.png)
 
 **Figure 2.** The picks fall at -56 m and +60 m. The signed spacing error is -4 m. The teal profile averages a 10 s span. Gray shows the original trace. [Figure code](../scripts/run_115.py) · [Profiles](../results/profiles.csv) · [Picks](../results/picks.csv)
 
-**Try it yourself** · [Download the interactive figure](window.html?raw=true) and open it locally. Move the slider from 5 to 11 samples. Does a smoother profile always give a better pick?
+**Try it yourself** · [Open the interactive report](115_strain.html) and select **Download raw file**. Open it in a browser and switch from 5 to 11 samples.
 
 ## Does averaging help across many trials?
 
-Each trial adds independent Gaussian noise with a standard deviation of 23 nanostrain to the same clean signal. Within a trial, all five windows use the same noise realization. This paired comparison isolates the effect of the window.
+At 60 s, each trial adds independent Gaussian noise with a standard deviation of 23 nanostrain to the same clean signal. Within a trial, all five windows use the same noise realization. This paired comparison isolates the effect of the window.
 
 | Samples | Span (s) | Example spacing (m) | Mean absolute error (m) | 90th percentile (m) |
 | ---: | ---: | ---: | ---: | ---: |
@@ -44,7 +44,7 @@ Each trial adds independent Gaussian noise with a standard deviation of 23 nanos
 | **21** | 10 | 116 | 3.28 | 6 |
 | 41 | 20 | 118 | 2.83 | 6 |
 
-The bold entry marks the selected window. Span measures the time from the first to the last sample. The last two columns summarize absolute spacing errors over 500 trials.
+The bold entry marks the selected window at the benchmark time of 60 s. Span measures the time from the first to the last sample. The last two columns summarize absolute spacing errors over 500 trials.
 
 ![Mean error falls as the window widens, while the 90th percentile levels off.](figures/sensitivity.png)
 
@@ -63,3 +63,5 @@ The bold entry marks the selected window. Span measures the time from the first 
 ---
 
 [Reproduce the analysis](../REPRODUCE.md) · [Numerical summary](../results/summary.json) · [Verification tests](../tests/test_strain.py)
+
+
