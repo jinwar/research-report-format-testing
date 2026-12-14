@@ -2,7 +2,13 @@
 
 A synthetic experiment for trying out scientific review on GitHub. All signals are simulated. No field measurements or external data are used.
 
-**[Read the report →](reports/115_strain.md)**
+**[Read the current Markdown report](reports/115_strain.md)** · [Reusable AGENTS.md for future projects](templates/AGENTS.md)
+
+Markdown is the default. Scripts and routine checks leave existing HTML files untouched. The [interactive report](reports/115_strain.html) is a previously requested snapshot. See [reproduction instructions](REPRODUCE.md) for an explicit HTML build.
+
+For the interactive version, use **Download raw file** in the HTML file toolbar, then open the downloaded file in your browser. It includes the full text, equations, three linked plots and the synthetic data. No server or installation is needed. Source links open on GitHub.
+
+Choose a time in the waterfall, then change the averaging window in Figure 2. At 60 s, compare 5 and 11 samples. Which gives the better spacing estimate for this record? Figure 3 shows the corresponding error across 500 trials.
 
 The report contains the figures, equations, interpretation and uncertainty. To check a result, follow the links below each figure.
 
@@ -21,4 +27,6 @@ The report contains the figures, equations, interpretation and uncertainty. To c
 2. Under **Files changed**, open `reports/figures/profile.png`. Try **Swipe** to compare the two picks on identical axes.
 3. Leave a comment on the relevant line of the report or its Quarto source. The next revision can address that question in the same pull request.
 
-The [agent instructions](AGENTS.md) describe how to keep code, figures and reported numbers together in each revision.
+## Reuse this workflow
+
+Copy [templates/AGENTS.md](templates/AGENTS.md) into the root of a new project as `AGENTS.md`, or combine it with existing instructions. An AI assistant can also read the file as an attachment. The [local instructions](AGENTS.md) add rules specific to this synthetic example.

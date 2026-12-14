@@ -1,12 +1,12 @@
 {
-  "samples": 1,
-  "span_s": 0.0,
-  "left_m": -64,
-  "right_m": 50,
-  "spacing_m": 114,
-  "error_m": -6,
+  "samples": 21,
+  "span_s": 10.0,
+  "left_m": -56,
+  "right_m": 60,
+  "spacing_m": 116,
+  "error_m": -4,
   "truth_m": 120,
   "trials": 500,
-  "mae_m": 7.484,
+  "mae_m": 3.284,
   "baseline_mae_m": 7.484
 }

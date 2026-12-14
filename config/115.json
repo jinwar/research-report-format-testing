@@ -7,7 +7,7 @@
   "peak_nanostrain": 80,
   "noise_sd_nanostrain": 23,
   "center_s": 60,
-  "samples": 1,
+  "samples": 21,
   "windows": [1, 5, 11, 21, 41],
   "trials": 500
 }

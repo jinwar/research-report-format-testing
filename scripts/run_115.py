@@ -13,7 +13,6 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.strain import average, pick, sensitivity, simulate
-from explorer import export_html
 
 OUT = ROOT / 'results'
 FIG = ROOT / 'reports' / 'figures'
@@ -43,7 +42,7 @@ def save(fig, name):
     plt.close(fig)
 
 
-def generate():
+def generate(*, interactive=False):
     FIG.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(exist_ok=True)
     c = json.loads((ROOT / 'config/115.json').read_text())
@@ -110,7 +109,9 @@ def generate():
     ax.grid(axis='y',color='#e3eaf0')
     ax.legend(frameon=False)
     save(fig,'sensitivity')
-    export_html(ROOT/'reports/window.html', x, profiles, picks, chosen, truth)
+    if interactive:
+        from explorer import export_html
+        export_html(ROOT/'reports/window.html', x, profiles, picks, chosen, truth)
     return summary
 
 
